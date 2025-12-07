@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bindu | SEO Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Poppins,sans-serif;
+ background:radial-gradient(circle at top,#111 0%,#000 60%);
+ color:#fff;
+ overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:25px 80px;
+ position:fixed;
+ width:100%;
+ top:0;
+ background:rgba(0,0,0,.6);
+ backdrop-filter:blur(10px);
+ z-index:999;
+}
+nav h2{color:#00ff99}
+nav a{
+ color:#ccc;
+ margin-left:30px;
+ text-decoration:none;
+ font-weight:500;
+}
+nav a:hover{color:#00ff99}
+
+/* HERO */
+.hero{
+ min-height:100vh;
+ display:grid;
+ grid-template-columns:1.2fr 1fr;
+ align-items:center;
+ padding:160px 80px 100px;
+ gap:60px;
+ position:relative;
+}
+
+.hero::before{
+ content:"";
+ position:absolute;
+ width:500px;
+ height:500px;
+ background:radial-gradient(circle,#00ff9933,transparent 70%);
+ top:-150px;
+ left:-150px;
+ filter:blur(80px);
+}
+
+.hero-left span{
+ color:#00ff99;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ font-size:14px;
+}
+
+.hero-left h1{
+ font-size:64px;
+ line-height:1.1;
+ margin:22px 0;
+ background:linear-gradient(90deg,#00ff99,#00ccff,#00ff99);
+ background-size:200% auto;
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ animation:shine 6s linear infinite;
+}
+
+@keyframes shine{
+ 0%{background-position:200% center;}
+ 100%{background-position:-200% center;}
+}
+
+.hero-left p{
+ color:#bdbdbd;
+ max-width:540px;
+ font-size:18px;
+ line-height:1.7;
+}
+
+.buttons{
+ margin-top:42px;
+ display:flex;
+ gap:22px;
+ flex-wrap:wrap;
+}
+
+.btn-primary{
+ padding:15px 40px;
+ background:linear-gradient(90deg,#00ff99,#00ccff);
+ border:none;
+ border-radius:50px;
+ font-size:16px;
+ color:#000;
+ font-weight:600;
+ cursor:pointer;
+ box-shadow:0 0 30px rgba(0,255,153,.4);
+}
+
+.btn-outline{
+ padding:15px 40px;
+ border:1px solid #00ff99;
+ border-radius:50px;
+ background:transparent;
+ color:#00ff99;
+ font-size:16px;
+ cursor:pointer;
+}
+
+.hero-right{
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.glow{
+ width:400px;
+ height:400px;
+ border-radius:50%;
+ position:absolute;
+ background:radial-gradient(circle,#00ff99,#003322);
+ filter:blur(70px);
+}
+
+.profile{
+ width:260px;
+ height:260px;
+ border-radius:50%;
+ background:#111;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:72px;
+ font-weight:700;
+ z-index:2;
+ color:#00ff99;
+ box-shadow:0 0 60px rgba(0,255,153,.6);
+}
+
+/* STATS */
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:30px;
+ padding:80px;
+}
+
+.stat{
+ background:#111;
+ padding:28px;
+ border-radius:24px;
+ text-align:center;
+ box-shadow:0 0 30px rgba(0,255,153,.1);
+}
+
+.stat h3{color:#00ff99;font-size:34px;margin-bottom:6px}
+.stat p{color:#bbb;font-size:16px}
+
+/* SECTIONS */
+.section{
+ padding:120px 80px;
+}
+
+.section h2{
+ font-size:44px;
+ margin-bottom:50px;
+ color:#00ff99;
+ text-align:center;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:30px;
+}
+
+.card{
+ background:#111;
+ padding:34px;
+ border-radius:24px;
+ box-shadow:0 0 25px rgba(0,0,0,.5);
+ transition:.4s;
+ text-align:center;
+}
+
+.card i{
+ font-size:36px;
+ color:#00ff99;
+ margin-bottom:15px;
+}
+
+/* Skills description */
+.card p{
+ color:#bbb;
+ font-size:15px;
+ line-height:1.6;
+ margin-top:8px;
+}
+
+.card:hover{
+ transform:translateY(-10px);
+ box-shadow:0 0 40px rgba(0,255,153,.3);
+}
+
+/* PROJECTS */
+.project-card{
+ background:#111;
+ padding:30px;
+ border-radius:24px;
+ text-align:left;
+ transition:.4s;
+ box-shadow:0 0 25px rgba(0,0,0,.6);
+}
+
+.project-card h3{
+ color:#00ff99;
+ margin-bottom:10px;
+ font-size:20px;
+}
+
+.project-card span{
+ font-size:14px;
+ color:#888;
+}
+
+.project-card ul{
+ margin-top:15px;
+ padding-left:18px;
+ color:#bbb;
+ font-size:15px;
+ line-height:1.7;
+}
+
+.project-card:hover{
+ transform:translateY(-10px);
+ box-shadow:0 0 40px rgba(0,255,153,.4);
+}
+
+/* CONTACT */
+.contact{
+ text-align:center;
+ padding:120px 80px;
+ background:#050505;
+}
+
+/* FOOTER */
+footer{
+ text-align:center;
+ padding:40px;
+ background:#000;
+ color:#777;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ nav{padding:20px}
+ .hero{
+  grid-template-columns:1fr;
+  padding:140px 40px;
+  text-align:center
+ }
+ .buttons{justify-content:center}
+ .stats{grid-template-columns:1fr;padding:50px}
+ .section,.contact{padding:80px 40px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <h2>Bindu SEO</h2>
+ <div>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#tools">Tools</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="hero-left">
+  <span>SEO Executive</span>
+  <h1>Turning Search Traffic Into Paying Customers</h1>
+  <p>I am Bindu, an SEO Executive with 2.3+ years of experience at VAK EducationToday Pvt. Ltd, driving organic growth for education and business brands.</p>
+  <div class="buttons">
+   <button class="btn-primary">Hire Me</button>
+   <button class="btn-outline">View Work</button>
+  </div>
+ </div>
+
+ <div class="hero-right">
+  <div class="glow"></div>
+  <div class="profile">B</div>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="stat"><h3>2.3+</h3><p>Years Experience</p></div>
+ <div class="stat"><h3>40%+</h3><p>Traffic Growth</p></div>
+ <div class="stat"><h3>25+</h3><p>Page-1 Rankings</p></div>
+</section>
+
+<section class="section" id="about">
+ <h2>About Me</h2>
+ <p style="max-width:720px;margin:auto;color:#bbb;text-align:center;font-size:18px;line-height:1.8">
+ I work at <strong>VAK EducationToday Pvt. Ltd</strong> and specialize in SEO for education platforms and digital brands.  
+ <br><br>📍 Bengaluru, India | 📩 bindugorthi2954@gmail.com
+ </p>
+</section>
+
+<section class="section" id="skills">
+ <h2>Core Skills</h2>
+ <div class="grid">
+  <div class="card">
+   <i class="fa-solid fa-chart-line"></i>
+   <h3>On-Page SEO</h3>
+   <p>Optimizing meta tags, headings, content, and internal linking to boost website rankings.</p>
+  </div>
+  <div class="card">
+   <i class="fa-solid fa-link"></i>
+   <h3>Off-Page SEO</h3>
+   <p>Building quality backlinks, outreach, and social signals to enhance domain authority.</p>
+  </div>
+  <div class="card">
+   <i class="fa-solid fa-gear"></i>
+   <h3>Technical SEO</h3>
+   <p>Site speed, mobile optimization, indexing, schema markup, and crawl error fixes.</p>
+  </div>
+  <div class="card">
+   <i class="fa-solid fa-magnifying-glass"></i>
+   <h3>Keyword Research</h3>
+   <p>Finding high-volume, low-competition keywords to drive targeted traffic.</p>
+  </div>
+  <div class="card">
+   <i class="fa-brands fa-wordpress"></i>
+   <h3>WordPress SEO</h3>
+   <p>Optimizing WordPress sites with SEO plugins, speed improvements, and structured data.</p>
+  </div>
+  <div class="card">
+   <i class="fa-solid fa-chart-simple"></i>
+   <h3>GA4 & GSC</h3>
+   <p>Analyzing website traffic, user behavior, and search performance for actionable insights.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="tools">
+ <h2>Tools I Use</h2>
+ <div class="grid">
+  <div class="card"><i class="fa-brands fa-google"></i><h3>Google Analytics</h3><p>Track user behavior & conversions for data-driven decisions.</p></div>
+  <div class="card"><i class="fa-brands fa-google"></i><h3>Search Console</h3><p>Monitor indexing, performance, and search visibility for SEO improvements.</p></div>
+  <div class="card"><i class="fa-solid fa-chart-column"></i><h3>Ahrefs</h3><p>Analyze backlinks, competitor strategies, and keyword opportunities.</p></div>
+  <div class="card"><i class="fa-solid fa-chart-area"></i><h3>SEMrush</h3><p>Track keywords, audits, and competitor insights for SEO growth.</p></div>
+  <div class="card"><i class="fa-solid fa-spider"></i><h3>Screaming Frog</h3><p>Perform site audits, crawl analysis, and technical SEO checks.</p></div>
+  <div class="card"><i class="fa-solid fa-palette"></i><h3>Canva</h3><p>Create visual assets for content and SEO campaigns.</p></div>
+ </div>
+</section>
+
+<section class="section" id="projects">
+ <h2>Featured Projects</h2>
+ <div class="grid">
+
+  <div class="project-card">
+   <h3>EducationToday.in</h3>
+   <span>Education News Portal</span>
+   <ul>
+    <li>SEO audit & on-page optimization</li>
+    <li>40% organic traffic growth</li>
+    <li>Multiple keywords ranked on Page-1</li>
+   </ul>
+  </div>
+
+  <div class="project-card">
+   <h3>SS Fashions</h3>
+   <span>Fashion E-Commerce</span>
+   <ul>
+    <li>Product SEO & technical fixes</li>
+    <li>Improved CTR & search rankings</li>
+    <li>Performance optimization for faster load</li>
+   </ul>
+  </div>
+
+  <div class="project-card">
+   <h3>EDHR Jobs Portal</h3>
+   <span>Recruitment Platform</span>
+   <ul>
+    <li>Keyword research & content SEO</li>
+    <li>Lead growth via organic traffic</li>
+    <li>Career landing pages optimized for conversions</li>
+   </ul>
+  </div>
+
+  <div class="project-card">
+   <h3>My School Admission</h3>
+   <span>Education Platform</span>
+   <ul>
+    <li>SEO for CBSE & ICSE schools</li>
+    <li>Landing page optimization</li>
+    <li>Improved user engagement & inquiries</li>
+   </ul>
+  </div>
+
+  <div class="project-card">
+   <h3>VAK EducationToday SEO Campaign</h3>
+   <span>Education Digital Brand</span>
+   <ul>
+    <li>Organic traffic & lead generation</li>
+    <li>Content marketing & backlink strategy</li>
+    <li>Page-1 rankings for high-competition keywords</li>
+   </ul>
+  </div>
+
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <h2>Let’s Build Your Growth Together</h2>
+ <p style="color:#aaa;font-size:18px; margin-bottom:20px;">
+  Available for SEO projects, audits & full optimization.
+ </p>
+
+ <p style="color:#bbb; font-size:16px; margin-bottom:10px;">
+  📩 Email: <a href="mailto:bindugorthi2954@gmail.com" style="color:#00ff99; text-decoration:none;">bindugorthi2954@gmail.com</a>
+ </p>
+
+ <p style="color:#bbb; font-size:16px; margin-bottom:20px;">
+  📞 Phone: <a href="tel:+917993065190" style="color:#00ff99; text-decoration:none;">+91 79930 65190</a>
+ </p>
+
+ <button class="btn-primary" onclick="window.location.href='mailto:bindugorthi2954@gmail.com'">Contact Me</button>
+</section>
+
+<footer>
+ <p>© 2025 Bindu | SEO Portfolio Website</p>
+</footer>
+
+</body>
+</html>
+
+indulo ni details change chesi run cheyi i code n
